@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You 💕</title>
+    <meta name="description" content="A heartfelt message for someone special">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Screen 1: Welcome -->
+    <section class="screen active" id="screen1">
+        <div class="content-wrapper">
+            <div class="glow-orb"></div>
+            <h1 class="main-title">
+                <span class="letter">H</span>
+                <span class="letter">E</span>
+                <span class="letter">Y</span>
+                <span class="letter"> </span>
+                <span class="letter">N</span>
+                <span class="letter">A</span>
+                <span class="letter">N</span>
+                <span class="letter">C</span>
+                <span class="letter">Y</span>
+                <span class="letter">❤️</span>
+            </h1>
+            <p class="subtitle">I made something special for you for this valentine's..</p>
+            <button class="btn-primary" onclick="goToScreen(2)">
+                <span>Dikhao Na Nayan 👅</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 2: Reasons I Love You -->
+    <section class="screen" id="screen2">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Reasons I Love You</h2>
+            <div class="reasons-container">
+                <div class="reason-card" style="--delay: 0.1s">
+                    <div class="reason-icon">😊</div>
+                    <p>Your beautiful smile that lights up my world</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.2s">
+                    <div class="reason-icon">💫</div>
+                    <p>The way you make every moment magical</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.3s">
+                    <div class="reason-icon">❤️</div>
+                    <p>Your kind heart and caring soul for me</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.4s">
+                    <div class="reason-icon">🌟</div>
+                    <p>How you inspire me to be better every day</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.5s">
+                    <div class="reason-icon">🎵</div>
+                    <p>Your infectious laugh that I can never get enough of</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.6s">
+                    <div class="reason-icon">✨</div>
+                    <p>The way you understand me like no one else</p>
+                </div>
+            </div>
+            <p class="infinite-text">And infinity more reasons... 🥰</p>
+            <button class="btn-primary" onclick="goToScreen(3)">
+                <span>Continue</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 3: Interactive Question -->
+    <section class="screen" id="screen3">
+        <div class="content-wrapper">
+            <h2 class="screen-title">A Little Question...</h2>
+            <div class="question-box">
+                <p class="question-text">Do you remember our first conversation?</p>
+                <div class="options-container">
+                    <button class="option-btn" onclick="handleAnswer(true)">
+                        <span>Of Course! 💕</span>
+                    </button>
+                    <button class="option-btn" onclick="handleAnswer(false)">
+                        <span>Tell me again! 😊</span>
+                    </button>
+                </div>
+            </div>
+            <div class="response-text" id="responseText"></div>
+        </div>
+    </section>
+
+    <!-- Screen 4: Memory Lane -->
+    <section class="screen" id="screen4">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Our Beautiful Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item" style="--delay: 0.2s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>The Beginning</h3>
+                        <p>When I first sat with you in that balcony, I knew my life was about to change</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="--delay: 0.4s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Getting to Know You</h3>
+                        <p>Every conversation made me fall deeper</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="--delay: 0.6s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>The Moments</h3>
+                        <p>Every laugh, every smile, every memory we've created</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="--delay: 0.8s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Today</h3>
+                        <p>And now, I don't want anything else but to be with you</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="goToScreen(5)">
+                <span>Continue 💕</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 5: What I Admire About You -->
+    <section class="screen" id="screen5">
+        <div class="content-wrapper">
+            <h2 class="screen-title">What I Admire About You</h2>
+            <div class="qualities-container">
+                <div class="quality-item" style="--delay: 0.1s">
+                    <div class="quality-circle">💪</div>
+                    <h3>Your Strong Arms</h3>
+                    <p>How you face every challenge with courage (ye uper mazak tha 😂)</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.2s">
+                    <div class="quality-circle">🌸</div>
+                    <h3>Your Kindness</h3>
+                    <p>The way you treat everyone with compassion</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.3s">
+                    <div class="quality-circle">✨</div>
+                    <h3>Your Passion</h3>
+                    <p>How you light up when talking about what you love</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.4s">
+                    <div class="quality-circle">🎨</div>
+                    <h3>Your Creativity</h3>
+                    <p>The unique way you see and express the world</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.5s">
+                    <div class="quality-circle">💝</div>
+                    <h3>Your Heart</h3>
+                    <p>The genuine love and care you give to others</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.6s">
+                    <div class="quality-circle">🌟</div>
+                    <h3>Your Spirit</h3>
+                    <p>The energy and joy you bring to every moment</p>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="goToScreen(6)">
+                <span>What Else? 💫</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 6: Our Special Moments -->
+    <section class="screen" id="screen6">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Our Special Moments</h2>
+            <p class="moments-hint">inme photos add karne the, jo abhi nhi kiye hai, but kar dunga 🫣😂</p>
+            <div class="moments-grid">
+                <div class="moment-card" style="--delay: 0.1s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">🌅</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Our First Hello</h3>
+                            <p>The moment that started it all</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.2s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">😂</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>First Laugh Together</h3>
+                            <p>When I knew you got my humor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.3s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">🎵</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Song That Reminds Me</h3>
+                            <p>Every time I hear it, I think of you</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.4s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">💭</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Deep Conversation</h3>
+                            <p>When we talked until sunrise</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.5s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">🌟</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Realized My Feelings</h3>
+                            <p>The moment I knew you were special</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.6s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">💖</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Every Day Since</h3>
+                            <p>Creating new memories together</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="moments-hint">✨ Click each card to reveal our memories ✨</p>
+            <button class="btn-primary" onclick="goToScreen(7)">
+                <span>Continue The Journey 💕</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 7: Future Together -->
+    <section class="screen" id="screen7">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Things I Want To Do With You</h2>
+            <div class="dream-checklist">
+                <div class="dream-item" style="--delay: 0.1s">
+                    <input type="checkbox" id="dream1" onclick="checkDream(this)">
+                    <label for="dream1">
+                        <span class="dream-icon">🌍</span>
+                        <span class="dream-text">Travel the world together</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.2s">
+                    <input type="checkbox" id="dream2" onclick="checkDream(this)">
+                    <label for="dream2">
+                        <span class="dream-icon">🏡</span>
+                        <span class="dream-text">Build a cozy home filled with love</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.3s">
+                    <input type="checkbox" id="dream3" onclick="checkDream(this)">
+                    <label for="dream3">
+                        <span class="dream-icon">🌅</span>
+                        <span class="dream-text">Wake up next to you every morning</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.4s">
+                    <input type="checkbox" id="dream4" onclick="checkDream(this)">
+                    <label for="dream4">
+                        <span class="dream-icon">🎂</span>
+                        <span class="dream-text">Celebrate countless birthdays together</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.5s">
+                    <input type="checkbox" id="dream5" onclick="checkDream(this)">
+                    <label for="dream5">
+                        <span class="dream-icon">👫</span>
+                        <span class="dream-text">Grow old together, hand in hand</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.6s">
+                    <input type="checkbox" id="dream6" onclick="checkDream(this)">
+                    <label for="dream6">
+                        <span class="dream-icon">💫</span>
+                        <span class="dream-text">Create a lifetime of memories</span>
+                    </label>
+                </div>
+            </div>
+            <p class="dream-note">💝 Check the ones you'd like to do with me too! 💝</p>
+            <button class="btn-primary" id="dreamContinueBtn" onclick="goToScreen(8)"
+                style="opacity: 0.5; pointer-events: none;">
+                <span>Let's Make Them Real ✨</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 8: The Big Question -->
+    <section class="screen proposal-screen" id="screen8">
+        <div class="content-wrapper">
+            <div class="proposal-heart-big" id="proposalHeart">💖</div>
+            <h1 class="proposal-title">Will You Be My Valentine?</h1>
+            <p class="proposal-subtitle">And make me the happiest person alive?</p>
+            <div class="proposal-buttons">
+                <button class="btn-yes" id="yesBtn" onclick="handleProposalAnswer('yes')">
+                    <span>Yes! 💕</span>
+                    <div class="btn-shimmer"></div>
+                </button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="handleNoClick()">
+                    <span>No</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 9: Celebration -->
+    <section class="screen celebration-screen" id="screen9">
+        <div class="content-wrapper">
+            <div class="fireworks-container" id="fireworksContainer"></div>
+            <h1 class="celebration-title">🎉 Yay! 🎉</h1>
+            <p class="celebration-subtitle">You just made me the happiest! 💕</p>
+            <div class="celebration-message">
+                <p>I promise to make you smile every day,</p>
+                <p>To cherish every moment with you,</p>
+                <p>And to love you more with each passing day.</p>
+                <p class="celebration-heart">❤️</p>
+            </div>
+            <button class="btn-primary" onclick="replay()">
+                <span>Experience Again 💫</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

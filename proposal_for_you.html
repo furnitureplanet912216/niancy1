@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Message For You 💕</title>
+    <meta name="description" content="A heartfelt message for someone special">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --secondary-gradient: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --romantic-gradient: linear-gradient(135deg, #ff9a9e 0%, #fecfef 50%, #ffdde1 100%);
+            --text-primary: #2d3748;
+            --text-light: #4a5568;
+            --bg-light: #f7fafc;
+            --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.1);
+            --shadow-md: 0 4px 16px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 10px 40px rgba(0, 0, 0, 0.15);
+            --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #ffecd2 0%, #fcb69f 50%, #ff9a9e 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            color: var(--text-primary);
+        }
+
+        /* Floating Hearts Background */
+        .hearts-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0.6;
+            animation: floatUp 8s infinite ease-in-out;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(100vh) scale(0) rotate(0deg);
+                opacity: 0;
+            }
+
+            10% {
+                opacity: 0.6;
+            }
+
+            90% {
+                opacity: 0.6;
+            }
+
+            100% {
+                transform: translateY(-100px) scale(1.2) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Screen Management */
+        .screen {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            visibility: hidden;
+            transform: scale(0.9);
+            transition: var(--transition);
+            z-index: 10;
+            padding: 20px;
+            overflow-y: auto;
+            overflow-x: hidden;
+        }
+
+        .screen.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+        }
+
+        .content-wrapper {
+            max-width: 800px;
+            width: 100%;
+            text-align: center;
+            position: relative;
+            z-index: 2;
+            margin: auto;
+            padding-bottom: 2rem;
+        }
+
+        /* Glow Orb Effect */
+        .glow-orb {
+            position: absolute;
+            width: 400px;
+            height: 400px;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(255, 154, 158, 0.4) 0%, transparent 70%);
+            filter: blur(60px);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            animation: pulse 4s infinite ease-in-out;
+            pointer-events: none;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.6;
+            }
+
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.8;
+            }
+        }
+
+        /* Typography */
+        .main-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2.5rem, 8vw, 5rem);
+            font-weight: 700;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .letter {
+            display: inline-block;
+            animation: bounceIn 0.6s ease-out backwards;
+        }
+
+        .letter:nth-child(1) {
+            animation-delay: 0.1s;
+        }
+
+        .letter:nth-child(2) {
+            animation-delay: 0.15s;
+        }
+
+        .letter:nth-child(3) {
+            animation-delay: 0.2s;
+        }
+
+        .letter:nth-child(4) {
+            animation-delay: 0.25s;
+        }
+
+        .letter:nth-child(5) {
+            animation-delay: 0.3s;
+        }
+
+        .letter:nth-child(6) {
+            animation-delay: 0.35s;
+        }
+
+        .letter:nth-child(7) {
+            animation-delay: 0.4s;
+        }
+
+        .letter:nth-child(8) {
+            animation-delay: 0.45s;
+        }
+
+        .letter:nth-child(9) {
+            animation-delay: 0.5s;
+        }
+
+        .letter:nth-child(10) {
+            animation-delay: 0.55s;
+        }
+
+        .letter:nth-child(11) {
+            animation-delay: 0.6s;
+        }
+
+        .letter:nth-child(12) {
+            animation-delay: 0.65s;
+        }
+
+        .letter:nth-child(13) {
+            animation-delay: 0.7s;
+        }
+
+        .letter:nth-child(14) {
+            animation-delay: 0.75s;
+        }
+
+        .letter:nth-child(15) {
+            animation-delay: 0.8s;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0) rotate(-180deg);
+                opacity: 0;
+            }
+
+            50% {
+                transform: scale(1.2) rotate(10deg);
+            }
+
+            100% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+        }
+
+        .subtitle {
+            font-size: clamp(1rem, 3vw, 1.5rem);
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.5s backwards;
+        }
+
+        .screen-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 3.5rem);
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 3rem;
+            animation: fadeInDown 0.8s ease-out backwards;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Buttons */
+        .btn-primary,
+        .btn-yes {
+            position: relative;
+            padding: 18px 48px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: white;
+            background: var(--primary-gradient);
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            overflow: hidden;
+            transform: scale(1);
+            transition: var(--transition);
+            box-shadow: var(--shadow-md);
+            margin-top: 2rem;
+            animation: gentlePulse 2s infinite ease-in-out;
+        }
+
+        @keyframes gentlePulse {
+
+            0%,
+            100% {
+                box-shadow: var(--shadow-md);
+            }
+
+            50% {
+                box-shadow: 0 6px 20px rgba(102, 126, 234, 0.4);
+            }
+        }
+
+        .btn-primary:hover,
+        .btn-yes:hover {
+            transform: scale(1.05) translateY(-2px);
+            box-shadow: var(--shadow-lg);
+            animation: none;
+        }
+
+        .btn-primary:active,
+        .btn-yes:active {
+            transform: scale(0.98);
+        }
+
+        .btn-shimmer {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 3s infinite;
+        }
+
+        @keyframes shimmer {
+            0% {
+                left: -100%;
+            }
+
+            100% {
+                left: 100%;
+            }
+        }
+
+        .btn-no {
+            padding: 18px 48px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #718096;
+            background: white;
+            border: 2px solid #e2e8f0;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .btn-no:hover {
+            background: #f7fafc;
+        }
+
+        /* Reasons Container */
+        .reasons-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .reason-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            animation: fadeInUp 0.6s ease-out backwards;
+            animation-delay: var(--delay);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .reason-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: var(--shadow-lg);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .reason-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .reason-card p {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        .infinite-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+            animation: fadeInUp 0.8s ease-out 1s backwards;
+        }
+
+        /* Question Box */
+        .question-box {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 2rem;
+            animation: scaleIn 0.6s ease-out backwards;
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .question-text {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 2rem;
+        }
+
+        .options-container {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .option-btn {
+            padding: 15px 35px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            background: var(--secondary-gradient);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: var(--transition);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .option-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .response-text {
+            margin-top: 2rem;
+            font-size: 1.2rem;
+            color: var(--text-primary);
+            min-height: 60px;
+            animation: fadeIn 0.5s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            max-width: 600px;
+            margin: 0 auto 3rem;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, transparent, #f5576c, transparent);
+            transform: translateX(-50%);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.6s ease-out backwards;
+            animation-delay: var(--delay);
+        }
+
+        .timeline-item:nth-child(odd) .timeline-content {
+            margin-left: auto;
+            text-align: left;
+        }
+
+        .timeline-item:nth-child(even) .timeline-content {
+            margin-right: auto;
+            text-align: right;
+        }
+
+        .timeline-dot {
+            position: absolute;
+            left: 50%;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--secondary-gradient);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.8), 0 0 20px rgba(245, 87, 108, 0.4);
+            animation: pulse-dot 2s infinite;
+        }
+
+        @keyframes pulse-dot {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 4px rgba(255, 255, 255, 0.8), 0 0 20px rgba(245, 87, 108, 0.4);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(255, 255, 255, 0.6), 0 0 30px rgba(245, 87, 108, 0.6);
+            }
+        }
+
+        .timeline-content {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1.5rem;
+            border-radius: 20px;
+            width: calc(50% - 40px);
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+        }
+
+        .timeline-content:hover {
+            transform: scale(1.05);
+            box-shadow: var(--shadow-md);
+        }
+
+        .timeline-content h3 {
+            font-size: 1.4rem;
+            margin-bottom: 0.5rem;
+            background: var(--primary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .timeline-content p {
+            font-size: 1rem;
+            color: var(--text-light);
+            line-height: 1.6;
+        }
+
+        /* Proposal Screen */
+        .proposal-screen {
+            background: radial-gradient(circle at center, rgba(255, 182, 193, 0.4), transparent);
+        }
+
+        .proposal-heart-big {
+            font-size: 8rem;
+            animation: heartbeat 1.5s infinite, float 3s infinite ease-in-out;
+            margin-bottom: 2rem;
+            filter: drop-shadow(0 10px 30px rgba(245, 87, 108, 0.4));
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            10%,
+            30% {
+                transform: scale(1.1);
+            }
+
+            20%,
+            40% {
+                transform: scale(1.05);
+            }
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .proposal-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(2rem, 6vw, 4rem);
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out backwards;
+        }
+
+        .proposal-subtitle {
+            font-size: clamp(1.2rem, 3vw, 1.8rem);
+            color: var(--text-light);
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.2s backwards;
+        }
+
+        .proposal-buttons {
+            display: flex;
+            gap: 2rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* Celebration Screen */
+        .celebration-screen {
+            background: radial-gradient(circle at center, rgba(102, 126, 234, 0.2), transparent);
+        }
+
+        .fireworks-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .firework {
+            position: absolute;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            animation: explode 1.5s ease-out forwards;
+        }
+
+        @keyframes explode {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .celebration-title {
+            font-family: 'Playfair Display', serif;
+            font-size: clamp(3rem, 8vw, 6rem);
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f5576c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 2rem;
+            animation: bounceIn 1s ease-out backwards;
+        }
+
+        .celebration-subtitle {
+            font-size: clamp(1.5rem, 4vw, 2.5rem);
+            color: var(--text-primary);
+            margin-bottom: 3rem;
+            animation: fadeInUp 0.8s ease-out 0.3s backwards;
+        }
+
+        .celebration-message {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            padding: 3rem;
+            border-radius: 30px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 3rem;
+            animation: scaleIn 0.8s ease-out 0.5s backwards;
+        }
+
+        .celebration-message p {
+            font-size: 1.3rem;
+            color: var(--text-light);
+            margin-bottom: 1rem;
+            line-height: 1.8;
+        }
+
+        .celebration-heart {
+            font-size: 3rem;
+            margin-top: 1rem;
+            animation: heartbeat 1.5s infinite;
+        }
+
+        /* Qualities Container */
+        .qualities-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .quality-item {
+            text-align: center;
+            animation: fadeInUp 0.6s ease-out backwards;
+            animation-delay: var(--delay);
+            transition: var(--transition);
+        }
+
+        .quality-item:hover {
+            transform: translateY(-10px);
+        }
+
+        .quality-circle {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1rem;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            box-shadow: var(--shadow-md);
+            transition: var(--transition);
+            border: 3px solid transparent;
+            background-clip: padding-box;
+        }
+
+        .quality-item:hover .quality-circle {
+            box-shadow: var(--shadow-lg);
+            transform: scale(1.1) rotate(5deg);
+            border-color: rgba(245, 87, 108, 0.3);
+        }
+
+        .quality-item h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            background: var(--secondary-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .quality-item p {
+            font-size: 0.95rem;
+            color: var(--text-light);
+            line-height: 1.5;
+        }
+
+        /* Moments Grid with Flip Cards */
+        .moments-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            perspective: 1000px;
+        }
+
+        .moment-card {
+            height: 220px;
+            cursor: pointer;
+            animation: fadeInUp 0.6s ease-out backwards;
+            animation-delay: var(--delay);
+        }
+
+        .moment-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.6s;
+            transform-style: preserve-3d;
+        }
+
+        .moment-card.flipped .moment-card-inner {
+            transform: rotateY(180deg);
+        }
+
+        .moment-card-front,
+        .moment-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 1.5rem;
+            box-shadow: var(--shadow-sm);
+        }
+
+        .moment-card-front {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .moment-card-back {
+            background: var(--secondary-gradient);
+            color: white;
+            transform: rotateY(180deg);
+        }
+
+        .moment-emoji {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.1));
+        }
+
+        .moment-card-front p {
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+
+        .moment-card-back h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.8rem;
+            font-weight: 600;
+        }
+
+        .moment-card-back p {
+            font-size: 1rem;
+            line-height: 1.5;
+            opacity: 0.95;
+        }
+
+        .moment-card:hover .moment-card-inner {
+            transform: scale(1.02);
+        }
+
+        .moment-card.flipped:hover .moment-card-inner {
+            transform: rotateY(180deg) scale(1.02);
+        }
+
+        .moments-hint {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-style: italic;
+            animation: fadeIn 1s ease-out 1s backwards;
+        }
+
+        /* Dream Checklist */
+        .dream-checklist {
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+
+        .dream-item {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(10px);
+            padding: 1.5rem;
+            border-radius: 15px;
+            margin-bottom: 1rem;
+            box-shadow: var(--shadow-sm);
+            transition: var(--transition);
+            animation: fadeInUp 0.6s ease-out backwards;
+            animation-delay: var(--delay);
+            border: 2px solid rgba(255, 255, 255, 0.5);
+        }
+
+        .dream-item:hover {
+            transform: translateX(10px);
+            box-shadow: var(--shadow-md);
+            background: rgba(255, 255, 255, 1);
+        }
+
+        .dream-item.checked {
+            background: linear-gradient(135deg, rgba(240, 147, 251, 0.2), rgba(245, 87, 108, 0.2));
+            border-color: rgba(245, 87, 108, 0.4);
+        }
+
+        .dream-item label {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .dream-item input[type="checkbox"] {
+            width: 24px;
+            height: 24px;
+            cursor: pointer;
+            accent-color: #f5576c;
+        }
+
+        .dream-icon {
+            font-size: 2rem;
+            flex-shrink: 0;
+        }
+
+        .dream-text {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            flex: 1;
+            text-align: left;
+        }
+
+        .dream-note {
+            font-size: 1.1rem;
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            font-weight: 500;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .timeline::before {
+                left: 30px;
+            }
+
+            .timeline-dot {
+                left: 30px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 80px);
+                margin-left: 70px !important;
+                text-align: left !important;
+            }
+
+            .proposal-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn-primary,
+            .btn-yes,
+            .btn-no,
+            .option-btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Loading Animation */
+        @keyframes rotate {
+            100% {
+                transform: rotate(360deg);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Floating Hearts Background -->
+    <div class="hearts-container" id="heartsContainer"></div>
+
+    <!-- Screen 1: Welcome -->
+    <section class="screen active" id="screen1">
+        <div class="content-wrapper">
+            <div class="glow-orb"></div>
+            <h1 class="main-title">
+                <span class="letter">H</span>
+                <span class="letter">e</span>
+                <span class="letter">y</span>
+                <span class="letter"> </span>
+                <span class="letter">B</span>
+                <span class="letter">e</span>
+                <span class="letter">a</span>
+                <span class="letter">u</span>
+                <span class="letter">t</span>
+                <span class="letter">i</span>
+                <span class="letter">f</span>
+                <span class="letter">u</span>
+                <span class="letter">l</span>
+                <span class="letter"> </span>
+                <span class="letter">💖</span>
+            </h1>
+            <p class="subtitle">I made something special for you...</p>
+            <button class="btn-primary" onclick="goToScreen(2)">
+                <span>Open Your Gift</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 2: Reasons I Love You -->
+    <section class="screen" id="screen2">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Reasons I Love You</h2>
+            <div class="reasons-container">
+                <div class="reason-card" style="--delay: 0.1s">
+                    <div class="reason-icon">😊</div>
+                    <p>Your beautiful smile that lights up my world</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.2s">
+                    <div class="reason-icon">💫</div>
+                    <p>The way you make every moment magical</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.3s">
+                    <div class="reason-icon">❤️</div>
+                    <p>Your kind heart and caring soul</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.4s">
+                    <div class="reason-icon">🌟</div>
+                    <p>How you inspire me to be better every day</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.5s">
+                    <div class="reason-icon">🎵</div>
+                    <p>Your infectious laugh that I can never get enough of</p>
+                </div>
+                <div class="reason-card" style="--delay: 0.6s">
+                    <div class="reason-icon">✨</div>
+                    <p>The way you understand me like no one else</p>
+                </div>
+            </div>
+            <p class="infinite-text">And infinity more reasons... 🥰</p>
+            <button class="btn-primary" onclick="goToScreen(3)">
+                <span>Continue</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 3: Interactive Question -->
+    <section class="screen" id="screen3">
+        <div class="content-wrapper">
+            <h2 class="screen-title">A Little Question...</h2>
+            <div class="question-box">
+                <p class="question-text">Do you remember our first conversation?</p>
+                <div class="options-container">
+                    <button class="option-btn" onclick="handleAnswer(true)">
+                        <span>Of Course! 💕</span>
+                    </button>
+                    <button class="option-btn" onclick="handleAnswer(false)">
+                        <span>Tell me again! 😊</span>
+                    </button>
+                </div>
+            </div>
+            <div class="response-text" id="responseText"></div>
+        </div>
+    </section>
+
+    <!-- Screen 4: Memory Lane -->
+    <section class="screen" id="screen4">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Our Beautiful Journey</h2>
+            <div class="timeline">
+                <div class="timeline-item" style="--delay: 0.2s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>The Beginning</h3>
+                        <p>When I first saw you, I knew my life was about to change</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="--delay: 0.4s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Getting to Know You</h3>
+                        <p>Every conversation made me fall deeper</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="--delay: 0.6s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>The Moments</h3>
+                        <p>Every laugh, every smile, every memory we've created</p>
+                    </div>
+                </div>
+                <div class="timeline-item" style="--delay: 0.8s">
+                    <div class="timeline-dot"></div>
+                    <div class="timeline-content">
+                        <h3>Today</h3>
+                        <p>And now, I have something important to ask you...</p>
+                    </div>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="goToScreen(5)">
+                <span>Continue 💕</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 5: What I Admire About You -->
+    <section class="screen" id="screen5">
+        <div class="content-wrapper">
+            <h2 class="screen-title">What I Admire About You</h2>
+            <div class="qualities-container">
+                <div class="quality-item" style="--delay: 0.1s">
+                    <div class="quality-circle">💪</div>
+                    <h3>Your Strength</h3>
+                    <p>How you face every challenge with courage</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.2s">
+                    <div class="quality-circle">🌸</div>
+                    <h3>Your Kindness</h3>
+                    <p>The way you treat everyone with compassion</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.3s">
+                    <div class="quality-circle">✨</div>
+                    <h3>Your Passion</h3>
+                    <p>How you light up when talking about what you love</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.4s">
+                    <div class="quality-circle">🎨</div>
+                    <h3>Your Creativity</h3>
+                    <p>The unique way you see and express the world</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.5s">
+                    <div class="quality-circle">💝</div>
+                    <h3>Your Heart</h3>
+                    <p>The genuine love and care you give to others</p>
+                </div>
+                <div class="quality-item" style="--delay: 0.6s">
+                    <div class="quality-circle">🌟</div>
+                    <h3>Your Spirit</h3>
+                    <p>The energy and joy you bring to every moment</p>
+                </div>
+            </div>
+            <button class="btn-primary" onclick="goToScreen(6)">
+                <span>What Else? 💫</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 6: Our Special Moments -->
+    <section class="screen" id="screen6">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Our Special Moments</h2>
+            <div class="moments-grid">
+                <div class="moment-card" style="--delay: 0.1s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">🌅</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Our First Hello</h3>
+                            <p>The moment that started it all</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.2s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">😂</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>First Laugh Together</h3>
+                            <p>When I knew you got my humor</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.3s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">🎵</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Song That Reminds Me</h3>
+                            <p>Every time I hear it, I think of you</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.4s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">💭</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Deep Conversation</h3>
+                            <p>When we talked until sunrise</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.5s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">🌟</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Realized My Feelings</h3>
+                            <p>The moment I knew you were special</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="moment-card" style="--delay: 0.6s" onclick="flipCard(this)">
+                    <div class="moment-card-inner">
+                        <div class="moment-card-front">
+                            <div class="moment-emoji">💖</div>
+                            <p>Click to reveal</p>
+                        </div>
+                        <div class="moment-card-back">
+                            <h3>Every Day Since</h3>
+                            <p>Creating new memories together</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <p class="moments-hint">✨ Click each card to reveal our memories ✨</p>
+            <button class="btn-primary" onclick="goToScreen(7)">
+                <span>Continue The Journey 💕</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 7: Future Together -->
+    <section class="screen" id="screen7">
+        <div class="content-wrapper">
+            <h2 class="screen-title">Things I Want To Do With You</h2>
+            <div class="dream-checklist">
+                <div class="dream-item" style="--delay: 0.1s">
+                    <input type="checkbox" id="dream1" onclick="checkDream(this)">
+                    <label for="dream1">
+                        <span class="dream-icon">🌍</span>
+                        <span class="dream-text">Travel the world together</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.2s">
+                    <input type="checkbox" id="dream2" onclick="checkDream(this)">
+                    <label for="dream2">
+                        <span class="dream-icon">🏡</span>
+                        <span class="dream-text">Build a cozy home filled with love</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.3s">
+                    <input type="checkbox" id="dream3" onclick="checkDream(this)">
+                    <label for="dream3">
+                        <span class="dream-icon">🌅</span>
+                        <span class="dream-text">Wake up next to you every morning</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.4s">
+                    <input type="checkbox" id="dream4" onclick="checkDream(this)">
+                    <label for="dream4">
+                        <span class="dream-icon">🎂</span>
+                        <span class="dream-text">Celebrate countless birthdays together</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.5s">
+                    <input type="checkbox" id="dream5" onclick="checkDream(this)">
+                    <label for="dream5">
+                        <span class="dream-icon">👫</span>
+                        <span class="dream-text">Grow old together, hand in hand</span>
+                    </label>
+                </div>
+                <div class="dream-item" style="--delay: 0.6s">
+                    <input type="checkbox" id="dream6" onclick="checkDream(this)">
+                    <label for="dream6">
+                        <span class="dream-icon">💫</span>
+                        <span class="dream-text">Create a lifetime of memories</span>
+                    </label>
+                </div>
+            </div>
+            <p class="dream-note">💝 Check the ones you'd like to do with me too! 💝</p>
+            <button class="btn-primary" id="dreamContinueBtn" onclick="goToScreen(8)"
+                style="opacity: 0.5; pointer-events: none;">
+                <span>Let's Make Them Real ✨</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <!-- Screen 8: The Big Question -->
+    <section class="screen proposal-screen" id="screen8">
+        <div class="content-wrapper">
+            <div class="proposal-heart-big" id="proposalHeart">💖</div>
+            <h1 class="proposal-title">Will You Be My Valentine?</h1>
+            <p class="proposal-subtitle">And make me the happiest person alive?</p>
+            <div class="proposal-buttons">
+                <button class="btn-yes" id="yesBtn" onclick="handleProposalAnswer('yes')">
+                    <span>Yes! 💕</span>
+                    <div class="btn-shimmer"></div>
+                </button>
+                <button class="btn-no" id="noBtn" onmouseover="moveNoButton()" onclick="handleNoClick()">
+                    <span>No</span>
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Screen 9: Celebration -->
+    <section class="screen celebration-screen" id="screen9">
+        <div class="content-wrapper">
+            <div class="fireworks-container" id="fireworksContainer"></div>
+            <h1 class="celebration-title">🎉 Yay! 🎉</h1>
+            <p class="celebration-subtitle">You just made me the happiest! 💕</p>
+            <div class="celebration-message">
+                <p>I promise to make you smile every day,</p>
+                <p>To cherish every moment with you,</p>
+                <p>And to love you more with each passing day.</p>
+                <p class="celebration-heart">❤️</p>
+            </div>
+            <button class="btn-primary" onclick="replay()">
+                <span>Experience Again 💫</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        </div>
+    </section>
+
+    <script>
+        // Initialize
+        let currentScreen = 1;
+        let noButtonMoves = 0;
+
+        // Create floating hearts on load
+        window.addEventListener('DOMContentLoaded', () => {
+            createFloatingHearts();
+            setInterval(createFloatingHearts, 3000);
+        });
+
+        function createFloatingHearts() {
+            const container = document.getElementById('heartsContainer');
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💘'];
+
+            for (let i = 0; i < 3; i++) {
+                const heart = document.createElement('div');
+                heart.className = 'floating-heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDelay = Math.random() * 2 + 's';
+                heart.style.animationDuration = (Math.random() * 4 + 6) + 's';
+                container.appendChild(heart);
+
+                // Remove heart after animation
+                setTimeout(() => {
+                    heart.remove();
+                }, 10000);
+            }
+        }
+
+        // Screen navigation
+        function goToScreen(screenNumber) {
+            // Hide current screen
+            const currentScreenEl = document.getElementById(`screen${currentScreen}`);
+            if (currentScreenEl) {
+                currentScreenEl.classList.remove('active');
+            }
+
+            // Show new screen
+            const newScreenEl = document.getElementById(`screen${screenNumber}`);
+            if (newScreenEl) {
+                setTimeout(() => {
+                    newScreenEl.classList.add('active');
+                    currentScreen = screenNumber;
+                }, 300);
+            }
+        }
+
+        // Handle answer on screen 3
+        function handleAnswer(remembers) {
+            const responseText = document.getElementById('responseText');
+
+            if (remembers) {
+                responseText.innerHTML = `
+            <p style="font-size: 1.2rem; color: #48bb78; font-weight: 600;">
+                💚 That makes me so happy! Those moments mean everything to me.
+            </p>
+        `;
+            } else {
+                responseText.innerHTML = `
+            <p style="font-size: 1.2rem; color: #667eea; font-weight: 600;">
+                💜 It's okay! What matters is all the beautiful moments we're creating now and will create together.
+            </p>
+        `;
+            }
+
+            // Show Continue button after answering
+            setTimeout(() => {
+                responseText.innerHTML += `
+            <button class="btn-primary" onclick="goToScreen(4)" style="margin-top: 2rem;">
+                <span>Continue 💕</span>
+                <div class="btn-shimmer"></div>
+            </button>
+        `;
+            }, 1000);
+        }
+
+        // Flip card interaction for moments
+        function flipCard(card) {
+            card.classList.toggle('flipped');
+        }
+
+        // Check dream items
+        let checkedDreams = 0;
+        function checkDream(checkbox) {
+            const dreamItem = checkbox.closest('.dream-item');
+
+            if (checkbox.checked) {
+                checkedDreams++;
+                dreamItem.classList.add('checked');
+
+                // Add a little celebration animation
+                dreamItem.style.animation = 'none';
+                setTimeout(() => {
+                    dreamItem.style.animation = '';
+                }, 10);
+            } else {
+                checkedDreams--;
+                dreamItem.classList.remove('checked');
+            }
+
+            // Enable continue button when at least 3 dreams are checked
+            const continueBtn = document.getElementById('dreamContinueBtn');
+            if (checkedDreams >= 3) {
+                continueBtn.style.opacity = '1';
+                continueBtn.style.pointerEvents = 'auto';
+                continueBtn.style.animation = 'pulse 1s infinite';
+            } else {
+                continueBtn.style.opacity = '0.5';
+                continueBtn.style.pointerEvents = 'none';
+                continueBtn.style.animation = 'none';
+            }
+        }
+
+        // Move "No" button away (fun interaction)
+        function moveNoButton() {
+            const noBtn = document.getElementById('noBtn');
+            const container = noBtn.parentElement;
+
+            noButtonMoves++;
+
+            if (noButtonMoves === 1) {
+                noBtn.style.position = 'absolute';
+            }
+
+            // Get container dimensions
+            const containerRect = container.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate random position
+            const maxX = containerRect.width - btnRect.width;
+            const maxY = containerRect.height - btnRect.height;
+
+            const randomX = Math.random() * maxX;
+            const randomY = Math.random() * maxY;
+
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+
+            // Make it smaller and change text
+            if (noButtonMoves === 3) {
+                noBtn.querySelector('span').textContent = 'Really?';
+                noBtn.style.fontSize = '0.9rem';
+            } else if (noButtonMoves === 5) {
+                noBtn.querySelector('span').textContent = 'Sure?';
+                noBtn.style.fontSize = '0.8rem';
+            } else if (noButtonMoves > 7) {
+                noBtn.querySelector('span').textContent = '🥺';
+                noBtn.style.fontSize = '0.7rem';
+            }
+        }
+
+        // Handle No button click (converts to Yes!)
+        function handleNoClick() {
+            if (noButtonMoves > 5) {
+                handleProposalAnswer('yes');
+            }
+        }
+
+        // Handle proposal answer
+        function handleProposalAnswer(answer) {
+            if (answer === 'yes') {
+                createConfetti();
+                createFireworks();
+                goToScreen(9);
+
+                // Play celebration sound (optional - requires audio file)
+                // const audio = new Audio('celebration.mp3');
+                // audio.play();
+            }
+        }
+
+        // Create confetti effect
+        function createConfetti() {
+            const colors = ['#667eea', '#764ba2', '#f5576c', '#f093fb', '#ff9a9e'];
+            const confettiCount = 100;
+
+            for (let i = 0; i < confettiCount; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'floating-heart';
+                confetti.textContent = ['🎉', '✨', '💖', '⭐', '💕'][Math.floor(Math.random() * 5)];
+                confetti.style.left = Math.random() * 100 + '%';
+                confetti.style.top = '-50px';
+                confetti.style.fontSize = (Math.random() * 20 + 15) + 'px';
+                confetti.style.animationDuration = (Math.random() * 3 + 2) + 's';
+                confetti.style.animationDelay = (Math.random() * 0.5) + 's';
+
+                document.getElementById('heartsContainer').appendChild(confetti);
+
+                setTimeout(() => {
+                    confetti.remove();
+                }, 5000);
+            }
+        }
+
+        // Create fireworks effect
+        function createFireworks() {
+            const container = document.getElementById('fireworksContainer');
+            const colors = ['#667eea', '#764ba2', '#f5576c', '#f093fb', '#ff9a9e', '#ffd700', '#ff69b4'];
+
+            function createSingleFirework() {
+                const x = Math.random() * window.innerWidth;
+                const y = Math.random() * (window.innerHeight * 0.6);
+
+                const particleCount = 30;
+                for (let i = 0; i < particleCount; i++) {
+                    const particle = document.createElement('div');
+                    particle.className = 'firework';
+                    particle.style.left = x + 'px';
+                    particle.style.top = y + 'px';
+                    particle.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+                    const angle = (Math.PI * 2 * i) / particleCount;
+                    const velocity = Math.random() * 100 + 50;
+                    const tx = Math.cos(angle) * velocity;
+                    const ty = Math.sin(angle) * velocity;
+
+                    particle.style.setProperty('--tx', tx + 'px');
+                    particle.style.setProperty('--ty', ty + 'px');
+
+                    container.appendChild(particle);
+
+                    setTimeout(() => {
+                        particle.remove();
+                    }, 1500);
+                }
+            }
+
+            // Create multiple fireworks
+            createSingleFirework();
+            setTimeout(createSingleFirework, 300);
+            setTimeout(createSingleFirework, 600);
+            setTimeout(createSingleFirework, 900);
+
+            // Continue creating fireworks
+            const fireworkInterval = setInterval(createSingleFirework, 1200);
+
+            // Stop after 10 seconds
+            setTimeout(() => {
+                clearInterval(fireworkInterval);
+            }, 10000);
+        }
+
+        // Replay function
+        function replay() {
+            // Reset no button
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = 'relative';
+            noBtn.style.left = 'auto';
+            noBtn.style.top = 'auto';
+            noBtn.querySelector('span').textContent = 'No';
+            noBtn.style.fontSize = '1.2rem';
+            noButtonMoves = 0;
+
+            // Reset dream checklist
+            checkedDreams = 0;
+            const dreamCheckboxes = document.querySelectorAll('.dream-item input[type="checkbox"]');
+            dreamCheckboxes.forEach(checkbox => {
+                checkbox.checked = false;
+                checkbox.closest('.dream-item').classList.remove('checked');
+            });
+
+            // Go back to screen 1
+            goToScreen(1);
+        }
+
+        // Easter egg: Click on hearts for extra sparkles
+        document.addEventListener('click', (e) => {
+            if (e.target.classList.contains('floating-heart') ||
+                e.target.classList.contains('proposal-heart-big')) {
+                createSparkles(e.clientX, e.clientY);
+            }
+        });
+
+        function createSparkles(x, y) {
+            const sparkles = ['✨', '⭐', '💫', '🌟'];
+
+            for (let i = 0; i < 5; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'floating-heart';
+                sparkle.textContent = sparkles[Math.floor(Math.random() * sparkles.length)];
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                sparkle.style.position = 'fixed';
+                sparkle.style.pointerEvents = 'none';
+                sparkle.style.fontSize = '20px';
+                sparkle.style.animation = 'floatUp 1.5s ease-out forwards';
+
+                const angle = (Math.PI * 2 * i) / 5;
+                const distance = 50;
+                const offsetX = Math.cos(angle) * distance;
+                const offsetY = Math.sin(angle) * distance;
+
+                sparkle.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+
+                document.body.appendChild(sparkle);
+
+                setTimeout(() => {
+                    sparkle.remove();
+                }, 1500);
+            }
+        }
+
+        // Add keyboard shortcuts
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' && currentScreen < 8) {
+                // Skip to next screen (except on proposal screen)
+                goToScreen(currentScreen + 1);
+            }
+        });
+
+        // Memory optimization: Clean up old hearts periodically
+        setInterval(() => {
+            const container = document.getElementById('heartsContainer');
+            const hearts = container.querySelectorAll('.floating-heart');
+
+            hearts.forEach(heart => {
+                const rect = heart.getBoundingClientRect();
+                if (rect.bottom < 0 || rect.top > window.innerHeight) {
+                    heart.remove();
+                }
+            });
+        }, 5000);
+
+        // Add smooth scroll behavior
+        document.documentElement.style.scrollBehavior = 'smooth';
+
+        console.log('💕 Website loaded! Good luck with your proposal! 💕');
+    </script>
+</body>
+
+</html>
